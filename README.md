@@ -72,6 +72,49 @@ The selected IDs are in `outputs/gt/images.csv`.
 For the demo videos (steps 6–7), use a KITTI raw sequence, e.g.
 `data/kitti_raw/2011_09_26/2011_09_26_drive_0005_sync/image_02/data`, with fx = 721.5377.
 
+### Data used in this run
+
+All KITTI files came from the official KITTI download server.
+
+**KITTI 3D Object Detection, training split (evaluation)**
+
+| Data | Downloaded | Files |
+|---|---|---|
+| Labels (`label_2`) | full archive `data_object_label_2.zip` (~5.6 MB) | 7,481 |
+| Calibration (`calib`) | full archive `data_object_calib.zip` (~27 MB) | 7,481 |
+| Left color images (`image_2`) | selected files from `data_object_image_2.zip` | 650 |
+| Velodyne LiDAR (`velodyne`) | selected files from `data_object_velodyne.zip` | 650 |
+
+The full image and LiDAR archives are about 41 GB. Only the needed files were read from
+them with HTTP range requests, and each file was checked against its CRC. The 650 files
+are the first 650 frame IDs after shuffling all labelled IDs with seed 0; step 1 picks
+the 300 frames from them. That download script is not part of this repo: downloading the
+full archives works the same way.
+
+**KITTI Raw (demo videos only, no metrics)**
+
+| Data | Downloaded | Files |
+|---|---|---|
+| `2011_09_26_drive_0005_sync.zip` (~646 MB) | full archive | 154 left color images (`image_02`) extracted |
+| `2011_09_26_calib.zip` (4 KB) | full archive | `calib_cam_to_cam.txt` extracted |
+
+**Pretrained weights (downloaded automatically on first run)**
+
+| Model | Source |
+|---|---|
+| DA3-Metric-Large | Hugging Face `depth-anything/DA3METRIC-LARGE` |
+| Depth Anything V2 Metric Outdoor Large | Hugging Face `depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf` |
+| Metric3D v2 ViT-Large | GitHub `yvanyin/metric3d` (torch.hub), weights from Hugging Face `JUGGHM/Metric3D` |
+| YOLO11x | Ultralytics (`yolo11x.pt`) |
+
+Only 650 candidate frames were downloaded, so a different seed, or a much larger
+`N_IMAGES`, needs more images and LiDAR scans.
+
+**Citation and license.** KITTI is licensed CC BY-NC-SA 3.0. Please cite:
+A. Geiger, P. Lenz, R. Urtasun, "Are we ready for Autonomous Driving? The KITTI Vision
+Benchmark Suite", CVPR 2012; and for KITTI Raw, A. Geiger, P. Lenz, C. Stiller,
+R. Urtasun, "Vision meets Robotics: The KITTI Dataset", IJRR 2013.
+
 ## Run
 
 | step | command | device | what it does |
