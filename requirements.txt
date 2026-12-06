@@ -1,0 +1,14 @@
+torch>=2.1
+torchvision
+numpy
+pandas
+matplotlib
+opencv-python
+pillow
+transformers>=4.45      # Depth Anything V2 metric
+ultralytics             # YOLO11
+timm                    # Metric3D v2 (torch.hub) dependency
+mmengine                # Metric3D v2 (torch.hub) dependency
+# Depth Anything 3 is installed from source, see README
+
+mmcv-lite==2.2.0        # Metric3D v2 (torch.hub) dependency

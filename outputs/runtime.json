@@ -1,0 +1,14 @@
+{
+  "da3_metric": {
+    "ms_per_image": 100.46040010638535,
+    "peak_gpu_mem_GB": 1.47521792
+  },
+  "dav2_metric_outdoor": {
+    "ms_per_image": 1177.933800034225,
+    "peak_gpu_mem_GB": 2.44079872
+  },
+  "metric3d_v2": {
+    "ms_per_image": 1106.1096999328583,
+    "peak_gpu_mem_GB": 3.204577792
+  }
+}
